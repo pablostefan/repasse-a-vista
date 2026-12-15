@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repasse à Vista · Do recurso federal ao projeto municipal</title>
+<meta name="description" content="Conheça a proposta de cruzar dados do Transferegov e do SMAE para acompanhar repasses e projetos municipais.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><nav aria-label="Principal">
+<a class="marca" href="#inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 13 20 3l18 10-18 10Z M2 21l18 10 18-10M2 29l18 10 18-10" stroke="currentColor" fill="none" stroke-width="3.5" stroke-linejoin="round"/><path d="M10 13 20 8l10 5-10 5Z" fill="currentColor"/></svg>Repasse à Vista</a>
+<div class="links"><a href="#projeto">O projeto</a><a href="#arquitetura">Arquitetura</a><a href="#plano">Plano</a><a href="#ia">MCP e IA</a></div>
+<a class="git" href="https://github.com/pablostefan/repasse-a-vista">GitHub <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="inicio">
+<section class="hero">
+<div><div class="tag"><i></i>Projeto em concepção</div>
+<h1>Do repasse federal<br><em>à entrega local.</em></h1>
+<p>A proposta do Repasse à Vista é cruzar dados do Transferegov e do SMAE para mostrar quanto foi liberado, qual projeto recebeu o recurso e o que falta concluir.</p>
+<div class="acoes"><a class="botao" href="#arquitetura">Ver arquitetura <span>↓</span></a><a href="#plano">Plano de implementação <span>→</span></a></div></div>
+<img src="cidade.svg" width="660" height="500" alt="Ilustração de uma prefeitura conectada a uma unidade de saúde e a uma escola.">
+</section>
+<div class="faixa"><section id="projeto">
+<div class="dupla"><div><small>01 / O projeto</small><h2>O que um repasse<br>ajudou a fazer?</h2></div>
+<p>O Transferegov registra a transferência federal. O SMAE acompanha projetos e tarefas municipais. A ideia é reunir as duas perspectivas para que a equipe veja onde há informações suficientes e onde precisa investigar.</p></div>
+<article>
+<div class="cab"><h3>Exemplo de conciliação</h3><b>Dados fictícios</b></div>
+<div class="tabela" tabindex="0" role="region" aria-label="Exemplo de quatro instrumentos">
+<table><thead><tr><th>Instrumento</th><th>Projeto no SMAE</th><th>Liberado</th><th>Tarefas abertas</th><th>Presença nas bases</th></tr></thead>
+<tbody>
+<tr><td>001/2026</td><td>Reforma da biblioteca</td><td>R$ 425.000</td><td>2</td><td>Nas duas bases</td></tr>
+<tr><td>002/2026</td><td>Ampliação da UBS</td><td>R$ 1.530.000</td><td>0</td><td>Nas duas bases</td></tr>
+<tr><td>003/2026</td><td>Parque municipal</td><td>—</td><td>1</td><td>Só no SMAE</td></tr>
+<tr><td>004/2026</td><td>—</td><td>R$ 78.000</td><td>—</td><td>Só no Transferegov</td></tr>
+</tbody></table></div>
+<p>Os dois instrumentos em comum somam <strong>R$ 1.955.000 liberados</strong>. Os outros dois precisam de conferência. O traço indica informação ausente. Uma tarefa aberta ainda pode estar dentro do prazo.</p>
+</article>
+<p class="nota"><strong>Hoje, o protótipo local</strong> compara dois arquivos CSV preparados no mesmo formato de identificação e gera um relatório HTML. As conexões automáticas com os portais ainda precisam ser validadas.</p>
+</section></div>
+<section id="arquitetura">
+<small>02 / Arquitetura proposta</small><h2>O caminho dos dados</h2>
+<p>O fluxo começa nas duas fontes e passa por uma regra comum de conciliação. Assim, o painel, os relatórios e a IA podem consultar os mesmos valores.</p>
+<figure aria-label="Fluxograma da arquitetura proposta">
+<div class="fontes"><strong>Transferegov</strong><strong>SMAE</strong></div>
+<div class="fluxo"><div>Coleta e integração</div><div>Normalização dos dados</div><div class="banco"><svg viewBox="0 0 28 30" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="14" cy="6" rx="11" ry="4"/><path d="M3 6v18c0 5 22 5 22 0V6M3 15c0 5 22 5 22 0"/></svg>PostgreSQL</div><div class="central">Correlação de informações</div></div>
+<div class="saidas"><div>Dashboards</div><div>Relatórios PDF e Excel</div><div>Alertas automáticos</div><div class="ia">Servidor MCP<span>Assistente com IA</span></div></div>
+</figure>
+<p class="nota">As setas representam o caminho da informação. O servidor MCP oferece ao assistente consultas autorizadas sobre os dados já correlacionados.</p>
+</section>
+<div class="escuro"><section id="plano">
+<small>03 / Plano de implementação</small><h2>Como tirar a ideia do papel</h2>
+<p>Primeiro, verificar se as fontes contam a mesma história. Depois, automatizar o que a equipe conseguir conferir manualmente.</p>
+<details open><summary><span>01</span>Validar uma amostra real</summary><div><p>Obter uma exportação autorizada do SMAE e registros públicos do Transferegov do mesmo período. Verificar se o número do instrumento, o ano e o órgão identificam o mesmo repasse.</p><p><strong>Critério de conclusão</strong> · Documentar os campos disponíveis e revisar os vínculos com a equipe municipal.</p></div></details><details ><summary><span>02</span>Preparar as duas fontes</summary><div><p>Mapear as colunas, preservar zeros à esquerda e padronizar datas e valores em centavos. Registrar a origem e a data de cada carga no PostgreSQL.</p><p><strong>Critério de conclusão</strong> · Repetir a importação sem duplicar registros e conferir os totais com as fontes.</p></div></details><details ><summary><span>03</span>Conferir os vínculos</summary><div><p>Separar correspondências exatas de casos ambíguos. Se um convênio financiar várias obras, registrar essa relação sem somar o valor integral por obra.</p><p><strong>Critério de conclusão</strong> · Conseguir explicar cada total até o registro de origem e encaminhar divergências para revisão humana.</p></div></details><details ><summary><span>04</span>Entregar painéis e relatórios</summary><div><p>Priorizar filtros por secretaria, período e situação. Planejar exportações em PDF e Excel e alertas de vencimento quando as datas estiverem disponíveis.</p><p><strong>Critério de conclusão</strong> · Comparar painel e exportações com uma amostra revisada e validar os prazos com a equipe.</p></div></details><details ><summary><span>05</span>Avaliar MCP e IA</summary><div><p>Testar consultas somente de leitura com dados fictícios. Comparar as respostas do assistente com o relatório de referência antes de considerar dados reais.</p><p><strong>Critério de conclusão</strong> · Exigir fontes para cada valor e testar casos de informação ausente e acesso negado.</p></div></details>
+</section></div>
+<section id="ia"><small>04 / MCP e inteligência artificial</small><h2>Uma pergunta, com fontes.</h2>
+<div class="dupla"><div><p>O <strong>Model Context Protocol (MCP)</strong> permitiria conectar um assistente de IA a ferramentas de consulta. A equipe poderia pedir um resumo, consultar um instrumento ou listar registros sem vínculo.</p><p>O cálculo ficaria no sistema. A IA explicaria o resultado e prepararia uma minuta para revisão humana.</p></div>
+<aside><small>Exemplo ilustrativo · Dados fictícios</small>
+<blockquote>“Quais repasses ainda precisam de conferência?”</blockquote>
+<p>O instrumento <strong>003/2026</strong> aparece só no SMAE. O <strong>004/2026</strong> tem R$ 78.000 liberados no Transferegov e nenhum projeto municipal identificado na amostra.</p>
+<a href="#projeto">Conferir na tabela ↑</a></aside></div>
+<h3>Limites previstos para o assistente</h3>
+<ul><li>Respeitar as permissões do usuário e registrar as consultas para auditoria.</li><li>Consultar apenas ferramentas autorizadas, sem acesso direto ao banco ou permissão para alterar dados.</li><li>Indicar a fonte e a data de atualização. Sinalizar lacunas sem inventar vínculos ou atrasos.</li></ul>
+</section>
+</main>
+<footer><section><strong>Repasse à Vista</strong><p>Projeto independente em fase de concepção. Sem vínculo oficial com os portais citados.</p>
+<div><a href="https://smae.prefeitura.sp.gov.br/manuais-de-usuario/">Manuais do SMAE ↗</a><a href="https://www.gov.br/transferegov/pt-br/ferramentas-gestao/dados-abertos">Dados do Transferegov ↗</a><a href="https://modelcontextprotocol.io/">Protocolo MCP ↗</a><a href="https://github.com/pablostefan/repasse-a-vista">GitHub ↗</a></div></section></footer>
+</body></html>
