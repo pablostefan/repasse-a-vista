@@ -10,7 +10,7 @@
 <body>
 <header><nav aria-label="Principal">
 <a class="marca" href="#inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 13 20 3l18 10-18 10Z M2 21l18 10 18-10M2 29l18 10 18-10" stroke="currentColor" fill="none" stroke-width="3.5" stroke-linejoin="round"/><path d="M10 13 20 8l10 5-10 5Z" fill="currentColor"/></svg>Repasse à Vista</a>
-<div class="links"><a href="#projeto">O projeto</a><a href="#arquitetura">Arquitetura</a><a href="#plano">Plano</a><a href="#ia">MCP e IA</a></div>
+<div class="links"><a href="#projeto">O projeto</a><a href="#viabilidade">Viabilidade</a><a href="#arquitetura">Arquitetura</a><a href="#plano">Plano</a><a href="#ia">MCP e IA</a></div>
 <a class="git" href="https://github.com/pablostefan/repasse-a-vista">GitHub <span aria-hidden="true">↗</span></a>
 </nav></header>
 <main id="inicio">
@@ -36,10 +36,19 @@
 </tbody></table></div>
 <p>Os dois instrumentos em comum somam <strong>R$ 1.955.000 liberados</strong>. Os outros dois precisam de conferência. O traço indica informação ausente. Uma tarefa aberta ainda pode estar dentro do prazo.</p>
 </article>
-<p class="nota"><strong>Hoje, o protótipo local</strong> compara dois arquivos CSV preparados no mesmo formato de identificação e gera um relatório HTML. As conexões automáticas com os portais ainda precisam ser validadas.</p>
 </section></div>
+<section id="viabilidade" class="dupla">
+<div><small>02 / Viabilidade técnica</small>
+<h2>É viável começar<br>com planilhas?</h2>
+<p><strong>Sim. A viabilidade técnica é alta para um piloto.</strong> O protótipo já cruza dois arquivos CSV e gera um relatório HTML com dados fictícios.</p></div>
+<div>
+<h3>Como validar com dados reais</h3>
+<p>O primeiro teste é comparar uma planilha autorizada do SMAE com os dados públicos do Transferegov do mesmo período. A equipe deve verificar se o número do instrumento e o ano identificam o mesmo repasse nas duas fontes.</p>
+<p><strong>Quando automatizar?</strong> Depois de conferir os valores, medir quantos registros têm vínculo confiável e confirmar se as APIs disponíveis fornecem os campos necessários. Casos ambíguos ficam para revisão manual.</p>
+</div>
+</section>
 <section id="arquitetura">
-<small>02 / Arquitetura proposta</small><h2>O caminho dos dados</h2>
+<small>03 / Arquitetura proposta</small><h2>O caminho dos dados</h2>
 <p>O fluxo começa nas duas fontes e passa por uma regra comum de conciliação. Assim, o painel, os relatórios e a IA podem consultar os mesmos valores.</p>
 <figure aria-label="Fluxograma da arquitetura proposta">
 <div class="fontes"><strong>Transferegov</strong><strong>SMAE</strong></div>
@@ -49,11 +58,11 @@
 <p class="nota">As setas representam o caminho da informação. O servidor MCP oferece ao assistente consultas autorizadas sobre os dados já correlacionados.</p>
 </section>
 <div class="escuro"><section id="plano">
-<small>03 / Plano de implementação</small><h2>Como tirar a ideia do papel</h2>
+<small>04 / Plano de implementação</small><h2>Como tirar a ideia do papel</h2>
 <p>Primeiro, verificar se as fontes contam a mesma história. Depois, automatizar o que a equipe conseguir conferir manualmente.</p>
 <details open><summary><span>01</span>Validar uma amostra real</summary><div><p>Obter uma exportação autorizada do SMAE e registros públicos do Transferegov do mesmo período. Verificar se o número do instrumento, o ano e o órgão identificam o mesmo repasse.</p><p><strong>Critério de conclusão</strong> · Documentar os campos disponíveis e revisar os vínculos com a equipe municipal.</p></div></details><details ><summary><span>02</span>Preparar as duas fontes</summary><div><p>Mapear as colunas, preservar zeros à esquerda e padronizar datas e valores em centavos. Registrar a origem e a data de cada carga no PostgreSQL.</p><p><strong>Critério de conclusão</strong> · Repetir a importação sem duplicar registros e conferir os totais com as fontes.</p></div></details><details ><summary><span>03</span>Conferir os vínculos</summary><div><p>Separar correspondências exatas de casos ambíguos. Se um convênio financiar várias obras, registrar essa relação sem somar o valor integral por obra.</p><p><strong>Critério de conclusão</strong> · Conseguir explicar cada total até o registro de origem e encaminhar divergências para revisão humana.</p></div></details><details ><summary><span>04</span>Entregar painéis e relatórios</summary><div><p>Priorizar filtros por secretaria, período e situação. Planejar exportações em PDF e Excel e alertas de vencimento quando as datas estiverem disponíveis.</p><p><strong>Critério de conclusão</strong> · Comparar painel e exportações com uma amostra revisada e validar os prazos com a equipe.</p></div></details><details ><summary><span>05</span>Avaliar MCP e IA</summary><div><p>Testar consultas somente de leitura com dados fictícios. Comparar as respostas do assistente com o relatório de referência antes de considerar dados reais.</p><p><strong>Critério de conclusão</strong> · Exigir fontes para cada valor e testar casos de informação ausente e acesso negado.</p></div></details>
 </section></div>
-<section id="ia"><small>04 / MCP e inteligência artificial</small><h2>Uma pergunta, com fontes.</h2>
+<section id="ia"><small>05 / MCP e inteligência artificial</small><h2>Uma pergunta, com fontes.</h2>
 <div class="dupla"><div><p>O <strong>Model Context Protocol (MCP)</strong> permitiria conectar um assistente de IA a ferramentas de consulta. A equipe poderia pedir um resumo, consultar um instrumento ou listar registros sem vínculo.</p><p>O cálculo ficaria no sistema. A IA explicaria o resultado e prepararia uma minuta para revisão humana.</p></div>
 <aside><small>Exemplo ilustrativo · Dados fictícios</small>
 <blockquote>“Quais repasses ainda precisam de conferência?”</blockquote>
