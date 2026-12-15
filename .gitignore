@@ -1,0 +1,9 @@
+.serena/
+.DS_Store
+__pycache__/
+.env*
+dados/
+*.xlsx
+*.csv
+!exemplos/*.csv
+relatorio*.html
